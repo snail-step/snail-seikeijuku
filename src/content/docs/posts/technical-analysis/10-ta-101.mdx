@@ -65,6 +65,45 @@ source: <BookmarkCard href="https://chartschool.stockcharts.com/table-of-content
 3. **價量負背離（2007 年 12 月中下旬）**：價格再創波段新高，下方成交量卻明顯下滑，出現 `Price - Volume Divergence`。
 4. **下降趨勢驗證（2008 年 1 月～2 月）**：價格轉跌後，每次下跌（紅線）伴隨成交量放大、反彈（綠線）時成交量萎縮，確認進入下降趨勢。
 
+## TradingView 實戰工具：輔助觀察價量背離
+
+單看每日的成交量柱，容易被單日爆量或雜訊干擾。在 TradingView 上可以搭配以下兩組工具，讓價量趨勢與背離訊號更直觀。
+
+### 1. Volume MA + OBV（量均線搭配能量潮）
+
+![TradingView META 4 小時線圖：主圖下方為成交量與 20 期藍線量均線（Volume MA），副圖為 OBV 能量潮搭配 21 期均線（OBV SMA 21），綠區代表 OBV 位於均線之上、紅區代表位於均線之下](./images/10-ta-101-tradingview-volume-obv.webp)
+
+上圖以 Meta Platforms（META）4 小時線為例，同時開啟兩個內建量能工具：
+
+* **成交量 + 量均線（`Volume` → 設定勾選 `Volume MA`，圖中設為 20 期）**：
+  * 主圖下方的藍色平滑曲線是 20 期平均成交量，可直接對照每一波上漲或下跌時的「整體量能」是在放大還是萎縮。
+  * 例如圖中 9 月下旬拉升至高檔時藍線明顯走高，10 月中旬價格再度挑戰前高時，量均線卻已下滑，呈現量能減弱的跡象。
+* **OBV 能量潮 + 均線（`On Balance Volume` 搭配 `OBV SMA 21`）**：
+  * OBV 的原理是**收漲就累加當期成交量、收跌就減去當期成交量**，將雜亂的量柱轉成一條連續的量能趨勢線，是最直接對應本章「價量背離」的指標之一。
+  * 加上 21 期均線（SMA 21）後，**OBV 站上均線（綠色區域）**代表累積買盤動能偏強，**跌破均線（紅色區域）**代表量能轉弱；當價格再創新高但 OBV 沒能同步過高（負背離），或價格破底但 OBV 沒破前低（正背離），就是值得留意的轉弱或止跌警訊。
+
+### 2. Divergence for Many Indicators v4（多指標自動背離偵測）
+
+![TradingView META 4 小時線圖：使用社群指標 Divergence for Many Indicators v4 自動標記背離，紫色線與紫色標籤（如 CMF、MOM、CCI、OBV）標示負背離（看空背離），黃色線與黃色標籤（如 CCI、OBV、VWMACD）標示正背離（看多背離）](./images/10-ta-101-tradingview-divergence-many.webp)
+
+**Divergence for Many Indicators v4**（作者 LonesomeTheBlue）是 TradingView 上熱門的免費社群腳本，能一次監測多種指標（包含 **OBV、CMF、MFI、VWMACD** 等量能類指標，以及 **RSI、MACD、CCI、MOM** 等動能類指標），直接把背離線畫在主圖 K 線上，免去同時開多個副圖的麻煩。
+
+* **圖上標籤怎麼看**：
+  * **上方紫色線與紫色標籤**（如 `CMF 1`、`MOM 1`、`CCI / OBV 2`、`MOM / OBV 2`）：標示**負背離（Bearish / Negative Divergence）**，即價格高點墊高、但對應指標高點走低；標籤上的**數字**代表當下同時有幾個指標共振出現背離（例如 `CCI OBV 2` 代表 CCI 與 OBV 兩個指標同時出現背離）。
+  * **下方黃色線與黃色標籤**（如 `CCI 1`、`OBV 1`、`VWMACD 1`）：標示**正背離（Bullish / Positive Divergence）**，即價格低點走低、但對應指標低點未破前低（例如 11 月下旬低檔出現 `VWMACD 1` 後展開一波反彈）。
+* **實務上建議的指標設定（降低雜訊）**：
+  * **關掉重複性高的指標**：只勾選 **3～5 個互補指標**（例如量能勾 `OBV`、`CMF`、`MFI`；動能勾 `RSI`、`MACD`），畫面會乾淨很多。
+  * **提高門檻**：把設定裡的 `Minimum Number of Divergence` 從 `1` 調高到 **`2`**（過濾掉圖上大多數單一指標的雜訊）。
+  * **只看大週期**：優先用在 **4 小時（4H）、日線（1D）或週線（1W）**；在 5 分、15 分線這類極短週期，背離幾乎滿圖都是，參考價值低很多。
+
+:::note[使用背離指標的注意事項]
+
+* **區分量能指標與動能指標**：`OBV`、`CMF`、`MFI`、`VWMACD` 納入成交量，最貼合本章的價量驗證；`RSI`、`CCI`、`MOM` 則屬純價格動能指標，適合當作輔助印證。
+* **自動背離線有確認延遲**：一般背離指標多需等右側確認，而本腳本預設延遲 1 根 K 線 （需等下一根 K 線出現轉折並收盤定型）。<br/>確認波峰或波谷成形後才會畫出標籤與連線，適合盤勢檢視，不宜當成即時猜頭摸底的單一進場訊號。
+* **背離只是警訊，不是必然反轉**：強勢趨勢中可能連續出現多次背離（指標鈍化），仍須搭配趨勢線、支撐壓力與後續量價節奏確認。
+
+:::
+
 ---
 
-本文圖片出自 StockCharts ChartSchool 的〈TA 101 – Part 10〉。至此「趨勢與趨勢線」單元告一段落，下一章將進入由兩條趨勢線共同構成的基礎價格型態（Price Patterns）。
+本文首張 AIZ 範例圖出自 StockCharts ChartSchool 的〈TA 101 – Part 10〉，其餘兩張 META 截圖來自 TradingView。至此「趨勢與趨勢線」單元告一段落，下一章將進入由兩條趨ㄉ勢線共同構成的基礎價格型態（Price Patterns）。
